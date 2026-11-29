@@ -71,6 +71,10 @@ Every skill in this plugin operates through the `claude-in-chrome` MCP tools —
 - [`Claude-Israel-Shopping-Plugin`](https://github.com/danielrosehill/Claude-Israel-Shopping-Plugin) — IL-context shopping (ILS, Hebrew, IL reviews, landed-cost, Zap) with a programmatic Playwright path.
 - [`AliExpress-Israel-Skill`](https://github.com/danielrosehill/AliExpress-Israel-Skill) — earlier IL-only single-skill predecessor.
 
+## Complementary plugins
+
+- [`aliexpress-israel-skills`](https://github.com/danielrosehill/Aliexpress-Israel-Skills): AliExpress shopping skills for Israel-based buyers — honest deep search that resolves true SKU prices behind anchored…
+
 ## License
 
 MIT.
