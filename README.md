@@ -12,7 +12,7 @@ This plugin is deliberately **browser-driven and interactive**, not headless or 
 - ✅ You want Claude to read what's on the page, click filters, open tabs, summarise listings.
 - ✅ Your locale, currency, login state, and recommendations stay yours — Claude works inside your session.
 - ❌ Not for headless scraping, programmatic price comparison, or automated bulk extraction.
-- ❌ Not Israel-specific. For Israeli buyer context (ILS, Hebrew search, IL reviews, landed-cost with VAT, Zap), use the separate [`Claude-Israel-Shopping-Plugin`](https://github.com/danielrosehill/Claude-Israel-Shopping-Plugin).
+- 🇮🇱 The core skills below are locale-neutral. Israel-buyer skills (ILS/Hebrew locale, IL delivery promises, IL reviews, the $75 customs de-minimis, cart, checkout and ordering) are a clearly scoped section further down: [Israel buyer skills](#israel-buyer-skills).
 
 ## Install
 
@@ -69,11 +69,32 @@ Every skill in this plugin operates through the `claude-in-chrome` MCP tools —
 ## Related
 
 - [`Claude-Israel-Shopping-Plugin`](https://github.com/danielrosehill/Claude-Israel-Shopping-Plugin) — IL-context shopping (ILS, Hebrew, IL reviews, landed-cost, Zap) with a programmatic Playwright path.
-- [`AliExpress-Israel-Skill`](https://github.com/danielrosehill/AliExpress-Israel-Skill) — earlier IL-only single-skill predecessor.
 
-## Complementary plugins
+## Israel buyer skills
 
-- [`aliexpress-israel-skills`](https://github.com/danielrosehill/Aliexpress-Israel-Skills): AliExpress shopping skills for Israel-based buyers — honest deep search that resolves true SKU prices behind anchored…
+Absorbed `aliexpress-israel-skills` (v1.19.0) on 2026-11-29. These skills are built for an **Israel-based buyer**: ship-to Israel in a preferred locale (default EN/USD, with a guard against drift back to HE/ILS), true prices behind anchored and bundle cards, real delivery promises to Israel, and the $75 customs de-minimis. They drive the user's own Chrome via Claude in Chrome. Skills that share a name with a core skill carry an `il-` prefix: `il-search-aliexpress`, `il-install-userscripts`, `il-update-userscripts`.
+
+Read [`CLAUDE.md`](CLAUDE.md) before changing them (element refs and DOM dispatch, never coordinates; validate live; the write ladder). Shared references: [`reference/browser.md`](reference/browser.md), [`reference/israel-tax.md`](reference/israel-tax.md), [`reference/selectors.md`](reference/selectors.md); method and open defects in [`docs/admin/development-notes.md`](docs/admin/development-notes.md). User-data paths (config, orders log) still use the `aliexpress-israel-skills/` folder name, so existing setups keep working.
+
+**Finding**: `deep-search` (honest search: drops bundle cards, resolves true SKU price and IL delivery), `il-search-aliexpress`, `exclude-bundles`, `true-price`, `fast-delivery-il`, `export-findings`, `search-by-synonyms`, `search-by-image`, `free-shipping-only`, `hunt-pricing-anomaly`.
+
+**Userscripts**: `il-install-userscripts` (registry in `reference/userscripts.json`: Hide Combo Deals, locale guard), `il-update-userscripts`. The core `install-userscripts` installs the two scripts in `userscripts/`.
+
+**Evaluating**: `ship-options-il`, `check-il-compatibility`, `il-reviews-show`, `fetch-listing`, `fetch-listing-api` (official Affiliate API; Puppeteer route in `scripts/ali-fetch/` is unverified).
+
+**Tax position**: `find-under-75`, `cart-vat-nudge`, `cart-total`, `export-cart`.
+
+**Buying** (write ladder: tier 1 read, tier 2 reversible, tier 3 spends money): `add-to-cart`, `edit-cart`, `open-checkout`, `prepare-cart`, `buy-now`, `record-order`.
+
+**Locale**: `set-locale`, `update-locale` (`scripts/locale-guard.user.js`).
+
+**Maintenance**: `selector-verification`.
+
+The locale guard's update URL now points at this repo (`scripts/locale-guard.user.js`); copies installed earlier from the old repo URL keep the same userscript namespace, but re-install once if updates stop arriving.
+
+## Absorbed plugins
+
+Absorbed aliexpress-israel-skills on 2026-11-29. Its old README, plugin.json and `complementary-plugins` skill, plus this plugin's own retired `complementary-plugins` skill, are in `earlier/`.
 
 ## License
 
