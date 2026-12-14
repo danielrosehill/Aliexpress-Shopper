@@ -76,7 +76,7 @@ Absorbed `aliexpress-israel-skills` (v1.19.0) on 2026-11-29. These skills are bu
 
 Read [`CLAUDE.md`](CLAUDE.md) before changing them (element refs and DOM dispatch, never coordinates; validate live; the write ladder). Shared references: [`reference/browser.md`](reference/browser.md), [`reference/israel-tax.md`](reference/israel-tax.md), [`reference/selectors.md`](reference/selectors.md); method and open defects in [`docs/admin/development-notes.md`](docs/admin/development-notes.md). User-data paths (config, orders log) still use the `aliexpress-israel-skills/` folder name, so existing setups keep working.
 
-**Finding**: `deep-search` (honest search: drops bundle cards, resolves true SKU price and IL delivery), `il-search-aliexpress`, `exclude-bundles`, `true-price`, `fast-delivery-il`, `export-findings`, `search-by-synonyms`, `search-by-image`, `free-shipping-only`, `hunt-pricing-anomaly`.
+**Finding**: `deep-search` (honest search: drops bundle cards, resolves true SKU price and IL delivery), `il-search-aliexpress`, `exclude-bundles`, `true-price`, `fast-delivery-il`, `export-findings`, `search-by-synonyms`, `search-by-image` (with a reference image found on the web when there is no photo), `free-shipping-only`, `hunt-pricing-anomaly`.
 
 **Userscripts**: `il-install-userscripts` (registry in `reference/userscripts.json`: Hide Combo Deals, locale guard), `il-update-userscripts`. The core `install-userscripts` installs the two scripts in `userscripts/`.
 
@@ -84,7 +84,7 @@ Read [`CLAUDE.md`](CLAUDE.md) before changing them (element refs and DOM dispatc
 
 **Tax position**: `find-under-75`, `cart-vat-nudge`, `cart-total`, `export-cart`.
 
-**Buying** (write ladder: tier 1 read, tier 2 reversible, tier 3 spends money): `add-to-cart`, `edit-cart`, `open-checkout`, `prepare-cart`, `buy-now`, `record-order`.
+**Buying** (write ladder: tier 1 read, tier 2 reversible, tier 3 spends money): `add-to-cart`, `edit-cart`, `wishlist` (add, list, remove), `open-checkout`, `prepare-cart`, `buy-now`, `record-order`.
 
 **Locale**: `set-locale`, `update-locale` (`scripts/locale-guard.user.js`).
 

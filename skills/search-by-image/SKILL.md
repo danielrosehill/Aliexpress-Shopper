@@ -48,6 +48,26 @@ it's the natural home.
   *visually*-similar items across the whole size range, so filter on this.
 - `max_results` (optional, default 20).
 
+## No photo yet: find a reference image first
+
+Often there is no photo, only a product class that keyword search cannot reach
+(louvre panels, bin rails, a fitting). Get a clean reference image from the web,
+then image-search with it:
+
+1. Find a page that shows the exact thing: a manufacturer or trade-distributor
+   product page (a cleaner image than a marketplace listing). `procurement-tools`
+   `reverse-image-search` or a web search for the class name in the trade's own
+   vocabulary (for example "louvre panel LP2B").
+2. Take the page's `og:image` (`document.querySelector('meta[property="og:image"]').content`)
+   and open that image URL in its own tab, so the frame holds only the product.
+3. **Upload a screenshot, not a download.** Screenshot that tab with the `computer`
+   tool, then hand the screenshot ID to `mcp__claude-in-chrome__upload_image` with
+   the file input's `ref` (step 2 below). Nothing is downloaded to disk, so no
+   download approval is needed, and the black side bars of the image viewer did not
+   hurt matching (2026-12-14).
+
+A product shot on a plain background works best. Lifestyle photos match the room.
+
 ## Method (Chrome first)
 
 Do the **locale handshake** first (`$CLAUDE_PLUGIN_ROOT/reference/browser.md`) so
@@ -72,6 +92,24 @@ results come back in ₪. Load `mcp__claude-in-chrome__file_upload` in the same
    returns the 30×20 version of a 60×40 product.
 5. **Hand off.** Shortlist → `fetch-listing` (landed cost) → `hunt-pricing-anomaly`
    (per-SKU / ₪-per-litre) on any multi-size listing.
+
+### Verified route (2026-12-14, Claude-in-Chrome, he.aliexpress.com, EN/USD)
+
+- Camera control: `find` returns it as **button "Search by image"** inside the
+  search bar. Clicking it opens a "Search by image" popover (drag zone plus an
+  "Upload a photo" button). It does **not** open a native file picker. Do not click
+  "Upload a photo", which would.
+- After the popover opens, `find "file input"` returns a **hidden `file-input`**.
+  `upload_image` (screenshot ID) or `file_upload` (a local path) goes to that ref.
+  Before the popover opens there is no `input[type=file]` in the DOM.
+- Results load at `/w/wholesale-.html?isNewImageSearch=y&filename=OSS/...&imageId=...`.
+  `isNewImageSearch=y` is the check that this is a visual search, not a keyword search.
+- Cards read with the usual `a[href*="/item/"]` extraction. The first run returned
+  61 cards.
+- Test result: a blue steel louvre panel (BiGDUG LP2B) returned plastic pegboards
+  and no louvre panels. AliExpress has almost no louvre panels to IL, so for that
+  class an empty match is the answer, not a broken search. Image search finds what
+  the catalogue has; it does not prove a product exists.
 
 ### Selector discovery (do once, record it)
 
