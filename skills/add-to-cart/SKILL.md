@@ -79,7 +79,17 @@ no money moves).
    document.querySelector('button[class*="add-to-cart"]').click();
    ```
 
-   The selector is unhashed and matches exactly one element — see
+   **Seen 2026-12-14 (item 1005006049829834):** `querySelector` returned a
+   different `add-to-cart`-classed button first and the click did nothing. Filter to
+   the CTA by its exact text and require exactly one match:
+
+   ```js
+   const bs=[...document.querySelectorAll('button')]
+     .filter(b=>/add-to-cart--/.test(b.className) && b.textContent.trim()==='Add to cart');
+   if (bs.length===1) bs[0].click();
+   ```
+
+   The selector is unhashed and usually matches exactly one element — see
    `reference/selectors.md`. **The "Buy now" button sits in the same row**, and
    clicking it bypasses the cart and opens the order-confirmation page. Both a
    position-based click and a `computer` `ref` click can land on the wrong element
