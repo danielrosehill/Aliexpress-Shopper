@@ -173,7 +173,7 @@ and require an explicit confirmation.
 - **Placing the order.** That is `buy-now`, and only behind its confirmation gate.
 - **Filling in addresses or phone numbers**, choosing a payment instrument, entering
   card or CVV data, completing 3-D Secure or a bank prompt. Never.
-- **Applying or hunting coupons.** Report what applied; do not go shopping for codes.
+- **Applying or hunting coupons.** Report what applied; `find-coupons` finds and tries codes.
 - **Changing the shipping lane on the order.** Read the options and recommend; let the
   user click. (`ship-options-il` does the comparison arithmetic.)
 

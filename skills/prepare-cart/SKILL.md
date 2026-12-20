@@ -38,7 +38,8 @@ there either, and ordered from the mobile app with the same cart.
    remove a line added after the snapshot, or one whose title matches more than one element.
 6. **Verify after a reload:** every wanted line has the right SKU and qty and is ticked;
    nothing else is ticked; with `clear`, nothing else is present.
-7. **Read checkout** with `open-checkout` for shipping, shipment groups, tax and total, then
+7. **Read checkout** with `open-checkout` for shipping, shipment groups, tax and total, run
+   `find-coupons` on the same page (a cart is not ready until codes have been tried), then
    **leave the confirm page and close the tab**. An open checkout tab can place a duplicate
    if its check is cleared later.
 8. **Hand over.** Never click `Pay now`, even if the cart is perfect.
@@ -49,6 +50,7 @@ there either, and ordered from the mobile app with the same cart.
       5 x TZe-251 24mm, Black on White      US $4.00   Choice
       1 x 100 zip bags 10x15cm              US $5.71   Choice
     Total US $25.71, free shipping, Dec 04 - 09, one shipment. Goods $25.71 vs $75: under.
+    Coupon: <CODE, saving, total with it; or "tried N, none worked">
     Removed: <titles and links, or none>     Kept unticked: <titles or none>
     Check on the device: only these lines ticked, same total.
 
@@ -64,4 +66,5 @@ infer from an empty cart that the order succeeded.
 1. Removed lines were saved before removal and are listed with links.
 2. Quantities were read back after a reload.
 3. Choice and one-shipment claims come from this session's search and checkout.
-4. No `Pay now` click; checkout tab closed.
+4. Coupon codes were tried on the confirm page and the result is stated.
+5. No `Pay now` click; checkout tab closed.

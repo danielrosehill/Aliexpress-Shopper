@@ -1,0 +1,14 @@
+{
+  "note": "Codes tried on a real checkout, ship-to IL. Retry old ones; they come and go with sales.",
+  "codes": [
+    {"code": "ILAFFD1", "off_usd": 3, "min_usd": 29, "status": "applied", "tried": "2026-12-20"},
+    {"code": "ILAFFD2", "off_usd": 6, "min_usd": 59, "status": "live-but-below-minimum", "tried": "2026-12-20"},
+    {"code": "ILAFFD3", "off_usd": 9, "min_usd": 89, "status": "untried", "tried": null},
+    {"code": "ILAFFD4", "off_usd": 16, "min_usd": 149, "status": "untried", "tried": null},
+    {"code": "ILAFFCS4", "off_usd": 8, "min_usd": 75, "status": "rejected", "tried": "2026-12-20"},
+    {"code": "BDPL02", "off_usd": 2, "min_usd": 18, "status": "untried", "tried": null, "note": "announced for a promo from 2026-12-21, country not stated"},
+    {"code": "BDPL04", "off_usd": 4, "min_usd": 35, "status": "rejected", "tried": "2026-12-20", "note": "promo announced from 2026-12-21; retry then"},
+    {"code": "BDPL06", "off_usd": 6, "min_usd": 59, "status": "rejected", "tried": "2026-12-20", "note": "promo announced from 2026-12-21; retry then"},
+    {"code": "BDPL10", "off_usd": 10, "min_usd": 99, "status": "untried", "tried": null, "note": "promo announced from 2026-12-21"}
+  ]
+}

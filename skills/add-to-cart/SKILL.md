@@ -174,7 +174,7 @@ is usually the basket total.
   Use `edit-cart`.
 - **Checkout, order placement, payment.** `open-checkout` reads the checkout page;
   `buy-now` places an order behind a confirmation gate. Neither is this skill.
-- **Coupons and promo codes.** Applied at checkout, not on add.
+- **Coupons and promo codes.** Applied at checkout, not on add: `find-coupons`.
 
 ## Validation checklist
 

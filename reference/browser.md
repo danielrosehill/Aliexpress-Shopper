@@ -135,7 +135,7 @@ own SKILL.md claims.
 | Tier | What it does | Skills | Rule |
 |---|---|---|---|
 | **1 — read** | Reads pages, reviews, cart, prices | everything else, incl. `cart-total` | No gate. Default. |
-| **2 — reversible write** | Mutates state the user can undo in one click, no money | `add-to-cart`, `edit-cart` | `add-to-cart`: add the pick from a find without asking, then report it. `edit-cart` on lines already there: act on a clear instruction. Verify the effect, not the click. |
+| **2 — reversible write** | Mutates state the user can undo in one click, no money | `add-to-cart`, `edit-cart`, `find-coupons` | `add-to-cart`: add the pick from a find without asking, then report it. `edit-cart` on lines already there: act on a clear instruction. Verify the effect, not the click. |
 | **3 — money** | Places a real order | `buy-now` | Human in the loop: present terms (items, shipping, VAT, payment method, total), end the turn, click only on a clear affirmative in a later user turn, re-read the total just before the click and re-present if it moved. |
 
 `open-checkout` is tier 1 despite its name: it reads the confirmation page and stops.

@@ -84,7 +84,7 @@ Read [`CLAUDE.md`](CLAUDE.md) before changing them (element refs and DOM dispatc
 
 **Tax position**: `find-under-75`, `cart-vat-nudge`, `cart-total`, `export-cart`.
 
-**Buying** (write ladder: tier 1 read, tier 2 reversible, tier 3 spends money): `add-to-cart`, `edit-cart`, `wishlist` (add, list, remove), `open-checkout`, `prepare-cart`, `buy-now`, `record-order`.
+**Buying** (write ladder: tier 1 read, tier 2 reversible, tier 3 spends money): `add-to-cart`, `edit-cart`, `wishlist` (add, list, remove), `open-checkout`, `find-coupons` (find promo codes and try them on the real cart), `prepare-cart`, `buy-now`, `record-order`. AliExpress Business compared: [`reference/aliexpress-business.md`](reference/aliexpress-business.md).
 
 **Locale**: `set-locale`, `update-locale` (`scripts/locale-guard.user.js`).
 
