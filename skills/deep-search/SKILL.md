@@ -51,6 +51,9 @@ resolved numbers instead.
 7. **Rank** Choice passes first (rule below), then by true price, then delivery `days_max`, then rating × review
    count. Write a one-sentence bottom line with the pick and the runner-up.
 8. **Export:** `export-findings` into the working repo's `findings/`.
+9. **Add the pick to the cart** with `add-to-cart`, without asking, then report variant,
+   price and the new subtotal against $75. Only the pick, not the runner-up; leave existing
+   lines alone. Skip it if nothing passes or the user wants research only. Never order.
 
 ## Prefer Choice, especially for more than one item
 

@@ -22,6 +22,9 @@ no money moves).
 
 ## When to use
 
+- **A search or comparison has produced a clear pick.** Add it without asking, then tell
+  the user. The cart is reversible and is where they review finds. Skip this only if the
+  user asked for research only or said not to touch the cart
 - The user has decided on a listing and says "add it", "put it in the cart", "add two
   of the 3 m one"
 - Building a basket to a target: add, then run `export-cart` → `cart-vat-nudge` to see
@@ -29,7 +32,9 @@ no money moves).
 - Staging a purchase that `open-checkout` will price properly and `buy-now` may place
 
 **Not** for deciding *whether* to buy — that is `fetch-listing`,
-`check-il-compatibility` and `ship-options-il`. Add only after the user has chosen.
+`check-il-compatibility` and `ship-options-il`. Run those first, then add the pick; no
+separate yes is needed. One pick per need, not the runners-up. Ordering and paying always
+need an explicit yes (`buy-now`).
 
 ## Preconditions — check all four before clicking anything
 
@@ -48,9 +53,9 @@ no money moves).
 - `id_or_url` (required) — item id or full listing URL
 - `sku` (optional) — the variant to select, as the axis values the user cares about
   (`{"Color": "black", "Length": "3m"}`), or better, the `skuId` itself. If the
-  listing has variant axes and none are given, **stop and ask** rather than accepting
-  whatever the page pre-selected — the default is often the cheapest, not the one
-  discussed.
+  listing has variant axes and none are given, choose the variant that fits the stated
+  need and say which; never accept whatever the page pre-selected, which is often the
+  cheapest. Ask only when a wrong guess would not fit at all (size, plug, device model).
 
   ⚠️ **Labels do not identify a variant.** A real fixture carries ten options whose
   labels include `black` twice and `Mix 2pcs` three times. Resolve to `skuId` or to

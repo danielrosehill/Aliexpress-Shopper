@@ -1,6 +1,6 @@
 {
   "name": "aliexpress-shopper",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Browser-driven AliExpress shopping assistant for Claude in Chrome. Bundles userscripts (Find Similar, Hide Combo Deals) and skills/commands that drive aliexpress.com directly in the user's browser session — search, read current listing, compare open tabs, apply filters, hide bundles, and find similar items. Scope is global aliexpress.com (any locale/currency) and visual/interactive shopping, not headless scraping or programmatic API flows. Also includes the Israel-buyer skill set (absorbed from aliexpress-israel-skills): true-price deep search, delivery to Israel, $75 customs de-minimis, cart export, add-to-cart, checkout and gated ordering, locale guard.",
   "author": {
     "name": "Daniel Rosehill",

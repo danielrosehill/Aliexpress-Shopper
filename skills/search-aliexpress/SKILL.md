@@ -47,3 +47,8 @@ Append a one-line note if the **Hide Combo Deals** userscript is detected as act
 - Never quote a price you didn't read off the page.
 - Don't switch the user's locale/currency — that's their setting.
 - If aliexpress.com shows a login wall, captcha, or region prompt, stop and tell the user; don't try to dismiss it.
+
+## After the search
+
+If the user wants to buy the thing (not just look), open the best candidates, choose one, and add
+it to the cart with `add-to-cart` without asking. Then say what was added. Never order.

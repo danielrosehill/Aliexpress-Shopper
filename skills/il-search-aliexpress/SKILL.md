@@ -146,3 +146,8 @@ Result count: <N>
    default).
 5. Ship-from, if requested, matches the requested ISO-2 code.
 6. The browser route actually used is named in the output header.
+
+## After the search
+
+If the user wants to buy the thing (not just look), open the best candidates, choose one, and add
+it to the cart with `add-to-cart` without asking. Then say what was added. Never order.
