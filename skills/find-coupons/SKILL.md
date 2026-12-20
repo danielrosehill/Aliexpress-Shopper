@@ -32,8 +32,9 @@ Tier 2 (reversible, no money). Applying a code places no order.
    | `rejected` | Incorrect, inactive or already used |
    | `unknown` | Read the page before going on |
 
-6. **Leave the confirm page and close the tab.** Never click `Pay now`. Assume the code is not
-   kept: tell the user which code to enter at checkout.
+6. **Leave the confirm page and re-read the cart.** Never click `Pay now`. An applied code stays: on
+   2026-12-20 the cart's estimated total kept the discount after leaving, and later rejected codes
+   did not remove it. Still name the code, in case the app drops it or the cart changes.
 7. **Record results** in `reference/promo-codes.json` (code, terms, status, date) and commit.
 
 Stop and hand over on a captcha or verification prompt.
@@ -60,5 +61,5 @@ Codes come in sale sets. Between sales few work, so if the next sale starts with
 
 ## Output
 
-    Coupon: ILAFFD1 works, −US $3.00. Total US $80.94 → US $77.94. Enter it at checkout.
+    Coupon: ILAFFD1 works, −US $3.00. Total US $80.94 → US $77.94. Already applied to the cart.
     Tried 5. ILAFFD2 (−$6) is live but needs $59 of eligible items.

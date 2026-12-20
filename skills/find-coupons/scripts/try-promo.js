@@ -3,7 +3,8 @@
 // Then call, in separate evaluations: await window.aeTryPromo('CODE')
 // Clicks only the element whose text is exactly "Apply". Never touches "Pay now".
 // Returns only the order summary: no address, no payment details.
-// Verified live 2026-12-20 (EN/USD, ship-to IL).
+// Live 2026-12-20 (EN/USD, ship-to IL): `rejected` and `live-but-below-minimum` seen with this
+// file; `applied` seen with the draft it was cleaned up from.
 window.aeTryPromo = async (code) => {
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   if (!/\/p\/trade\/confirm/.test(location.pathname)) return { code, status: 'wrong-page' };
