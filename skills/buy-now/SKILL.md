@@ -273,8 +273,7 @@ On abort, say which stage stopped it and that nothing was ordered.
 ## Out of scope
 
 - Payment method setup, address creation, coupon hunting.
-- Cancelling or modifying an order after placement — read the orders page and tell the
-  user what to click; do not click it.
+- Cancelling an order after placement: use `cancel-order`. Other changes: tell the user what to click.
 - Disputes, returns, refunds.
 - Repeat / scheduled / unattended purchasing. There is no route in this plugin that
   places an order without a human in the loop, and there should not be.
