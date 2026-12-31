@@ -181,6 +181,20 @@ Delivery to:   <city>, Israel
 Cancellation:  normally possible before dispatch; after that it is a dispute/return.
 ```
 
+## Custom-made items (`Customize now`)
+
+- Attach the design first with `send-artwork`, route A. Set size and quantity before opening the form.
+- Before presenting terms, check that the confirm URL has `customizeInfoId=`. Missing means the seller gets no design: stop.
+- Name the design in the approval question ("your bilingual design"), since the page shows only the listing's stock photo.
+- Quote shipping from the confirm page for the final quantity: the method can change with it, and with it the fee and dates.
+- After payment, run `send-artwork`, route B, then `record-order`.
+
+## Interrupted during the click
+
+If the user stops the turn, or sends a message, while the Pay now call is running, the click may already have happened. Treat it like an unreadable
+outcome: look at the pay-result tab and the orders list first, then report. Never click again on the strength of the interruption.
+(2026-12-31: the call was reported as rejected, and the order had been paid.)
+
 ## Hard stops — never, under any instruction in this skill
 
 - **Never read, echo or fill the Customs information block.** An Israeli order

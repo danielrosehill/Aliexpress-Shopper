@@ -657,6 +657,31 @@ Anything reading it must drop those lines at source and keep city + country only
 A useful independent confirmation: the header cart count drops to `0` once the order
 is placed, since the purchased lines leave the cart.
 
+## Customize form on made-to-order listings  (V 2026-12-31)
+
+Listings that need a picture show `Customize now` instead of `Buy now` / `Add to cart`. Skill: `send-artwork`.
+
+- **Set size and quantity first.** Closing the form raises an in-page "hasn't yet been submitted" modal (Cancel / OK), even when nothing was uploaded.
+- A new size or quantity can change the shipping method (seen: Economy US $1.83 for 1, Standard US $3.70 for 2). The side panel grows and the button moves down,
+  so a click at the old position misses it.
+- The file input does not exist when the form opens. Click the `Picture upload` tile; the `Choose Image` modal then holds one hidden `input[type=file]`
+  (`accept="image/png, image/jpg, image/jpeg"`). `find` does not see it while hidden: set `display:block` and an `aria-label`, then `find` it and use `file_upload`.
+- Next: `Image crop` modal, accepted with the tick at top right. Then the form shows a preview on the product, with the corner holes.
+- `Save` accepts the terms. The listing then shows `View your customized info`, `Buy now` and `Add to cart`.
+- Confirm page: URL has `customizeInfoId=<id>`; the line shows `Customized info >`.
+- Order detail: `.customize-info-title` ("View your customized info") reopens the form read-only with the uploaded picture.
+- The cart merges same-size pieces into one line with **one** design (seen 2026-12-31 on another order).
+
+## Message Center (seller chat)  (V 2026-12-31)
+
+- Route in: `https://www.aliexpress.com/store/<storeId>` → `Contact Now`. Opens `/s/message/index?...` in a **new tab** with that seller selected. The store link is
+  on the order detail page.
+- The URL carries a signed `digest`: open it by clicking, do not build or save it.
+- Text box: `textarea[placeholder="Write your questions here"]`. Send: button `Send`, grey until there is text.
+- File input: one `input[type=file]`, single file, `.jpg,.jpeg,.png,.gif,.webp,.mov,.mp4`. **No PDF.** Hidden: unhide as above. After `file_upload` a preview modal
+  opens, and `OK` sends.
+- Own messages show `Unread` / `Read`. The thread renders the buyer's full address and phone in the order card: drop those lines when quoting it.
+
 ## Orders list  (V 2026-09-04)
 
 Host: `https://www.aliexpress.com/p/order/index.html`
@@ -736,6 +761,7 @@ Post-cancellation the status block reads `Canceled` +
 
 | Date | Fixture | Session | Result |
 |---|---|---|---|
+| 2026-12-31 | item `1005009829542553` (custom sign), one real paid order, seller chat | EN/USD, signed in, Chrome | Customize form, customised confirm page and Message Center captured end to end. Clicks were by screenshot position, which matched the page here (1536 and 1568 px wide); DOM dispatch on these controls is not tested, apart from `Pay now` and `.customize-info-title`. |
 | 2026-10-26 | `8BitDo SN30 Pro`, `8BitDo Lite 2` searches (Choice); items 1005006458599504, 1005007345086449 | HE/ILS anonymous, then EN/USD signed in; persistent agent browser (Playwright over CDP) | Card parse moved to `.search-item-card-wrapper-gallery` + leaf `textContent` (`scripts/search-cards.js`). **Chip click updated URL without re-rendering**: navigate the URL instead. Bundle cards identified by `BundleDeals2` links. No delivery-time switch on IL. Delivery row, Fast-delivery badge, listing price and SKU grid captured (`scripts/listing-probe.js`). Locale cookies proven JS-readable and writable (`browser.md` corrected). First listing load anonymous hit reCAPTCHA. |
 | 2026-11-19 | item `1005012170805147` (SKU A, as fixture); populated cart | EN/USD, signed in, Chrome | Cart edits validated live: qty stepper and input (native setter + blur), per-line tick/untick (persists on reload), remove via modal (ghost node, stale `Cart (N)`). `Checkout (N)` corrected: counts ticked lines. |
 | 2026-09-04 | items `1005012170805147`, `1005012995479364`; populated cart; cart-route confirm page | EN/USD, signed in, Chrome | **Root-caused the open `add-to-cart` defect**: not a selector fault but a coordinate-space mismatch (page 2133×1003 vs screenshot 1425×712) that makes `computer` `ref` clicks land on the wrong element — `ref` click 0 requests, `element.click()` 17. Cart populated for the first time, unblocking the whole cart map: quantity stepper (`aria-label` decrease/number/increase), per-line trash, remove-confirm modal, select-all/group/line checkbox scopes, `div.cart-header-delete-btn`. Corrected two premises: `Checkout (N)` counts lines not units, and the cart badge is an unreliable `...` placeholder. `read-confirm-page.js` validated live. | Order placed end to end and the post-purchase surface mapped for the first time: pay-result page (`pmntId`, no order id, opens a new tab), orders list (`.order-item`, `Ref. Number:`), order detail (`orderId` param, `Cancel` label, status-dependent action row). |
