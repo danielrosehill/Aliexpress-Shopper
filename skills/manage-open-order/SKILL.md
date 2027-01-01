@@ -7,6 +7,8 @@ description: Build up an AliExpress cart over time and decide when to close it -
 
 The cart is the open order. This skill decides **hold** or **close**. It never pays: closing hands over to `open-checkout` and `buy-now`.
 
+**Daily cutoff.** Items are staged in the cart until the user's daily cutoff, then `close-daily-order` makes one order from the top priorities. A **Close** verdict before the cutoff means "goes in today's order", not "check out now", unless the user says it is urgent. Check with `scripts/order_window.py status`.
+
 ## The two lines
 
 | Line | Rule | Read it from |
@@ -27,6 +29,7 @@ Only Choice lines ("Shipped by AliExpress") count towards the Choice minimum. Ev
 
 - `wanted`: things still being looked for, not in the cart yet. `status` is `looking`, `found` or `dropped`.
 - `blocks_close`: true only when the user said to wait for it.
+- `staged`: priority of lines already in the cart; format in `close-daily-order`.
 - The live cart is the truth for what is in it. Don't copy it here.
 
 ## Steps
@@ -49,7 +52,7 @@ Only Choice lines ("Shipped by AliExpress") count towards the Choice minimum. Ev
 4. When below the minimum, fill the gap from `wanted` first, then from the user's own shopping lists. Never suggest filler that costs more than the
    shipping it saves.
 5. Reply in three lines: the verdict and why; goods total, distance to each line; what is still being looked for.
-6. On close, run `open-checkout`, then `buy-now`, which asks for approval. Once the order is paid, reset `open-order.json` and carry over any `wanted`
+6. On close, hand over to `close-daily-order`. For an urgent order, run `open-checkout`, then `buy-now`, which asks for approval. Once the order is paid, reset `open-order.json` and carry over any `wanted`
    items still `looking`.
 
 ## Notes

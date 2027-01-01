@@ -153,6 +153,7 @@ is usually the basket total.
 
 ## Notes & caveats
 
+- **The cart is a staging area.** After an add, record the priority and apply the daily cutoff rule in `close-daily-order`.
 - **The added line is ticked for checkout by default**, so it enters the site's own
   subtotal immediately. `export-cart` reports `selected`; if it comes back `false`,
   say so — the user's subtotal will not include it.
