@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Daily order cutoff and order batching for a staged AliExpress cart. Standard library only.
 
-  order_window.py status [--now ISO]                 JSON: is today's cutoff past, and when is the next one
+  order_window.py status [--now ISO]                 JSON: is today's cutoff past, when is the next one,
+                                                     and when the last order was placed
   order_window.py plan lines.json [--target N] [--cap N]
                                                      JSON: which cart lines go in this order, which wait
 
@@ -10,7 +11,8 @@ lines.json: [{"item_id", "sku", "title", "line_total", "priority", "needed_by", 
   priority    top | high | medium | low (default medium); needed_by, added: YYYY-MM-DD or null
 
 Config: "order_cutoff" in <overlay>/aliexpress-israel-skills/config.json, where <overlay> is
-$CLAUDE_USER_DATA or ~/.claude-user-data. Missing keys use DEFAULTS.
+$CLAUDE_USER_DATA or ~/.claude-user-data. Missing keys use DEFAULTS. A day set to null has no cutoff
+(a rest day): staged items wait for the next day that has one. The last order date comes from "orders_log".
 """
 import argparse, datetime as dt, json, os, pathlib, sys
 from zoneinfo import ZoneInfo
@@ -20,26 +22,47 @@ DAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
 RANK = {"top": 0, "high": 1, "medium": 2, "low": 3}
 
 
+def overlay() -> pathlib.Path:
+    return pathlib.Path(os.environ.get("CLAUDE_USER_DATA") or "~/.claude-user-data").expanduser() / "aliexpress-israel-skills"
+
+
 def config() -> dict:
-    root = pathlib.Path(os.environ.get("CLAUDE_USER_DATA") or "~/.claude-user-data").expanduser()
-    p = root / "aliexpress-israel-skills" / "config.json"
-    user = json.loads(p.read_text()).get("order_cutoff", {}) if p.exists() else {}
-    return {**DEFAULTS, **user}
+    p = overlay() / "config.json"
+    full = json.loads(p.read_text()) if p.exists() else {}
+    return {**DEFAULTS, **full.get("order_cutoff", {}), "orders_log": full.get("orders_log")}
 
 
-def cutoff(day: dt.date, c: dict) -> dt.datetime:
-    h, m = map(int, c["days"].get(DAYS[day.weekday()], c["default"]).split(":"))
+def last_order(c: dict):
+    """Newest AliExpress placed_date in the order log, or None."""
+    p = pathlib.Path(c.get("orders_log") or overlay() / "orders.jsonl").expanduser()
+    if not p.exists():
+        return None
+    rows = [json.loads(l) for l in p.read_text().splitlines() if l.strip()]
+    dates = [r["placed_date"] for r in rows if r.get("placed_date") and "aliexpress" in (r.get("marketplace") or "aliexpress").lower()]
+    return max(dates, default=None)
+
+
+def cutoff(day: dt.date, c: dict):
+    hhmm = c["days"].get(DAYS[day.weekday()], c["default"])
+    if hhmm is None:
+        return None
+    h, m = map(int, hhmm.split(":"))
     return dt.datetime(day.year, day.month, day.day, h, m, tzinfo=ZoneInfo(c["timezone"]))
 
 
 def status(now: dt.datetime, c: dict) -> dict:
     today = cutoff(now.date(), c)
-    passed = now >= today
-    nxt = cutoff(now.date() + dt.timedelta(days=1), c) if passed else today
+    ahead = (cutoff(now.date() + dt.timedelta(days=i), c) for i in range(8))
+    nxt = next((x for x in ahead if x and x > now), None)
+    last = last_order(c)
     return {"now": now.isoformat(timespec="minutes"), "day": DAYS[now.weekday()],
-            "cutoff_today": today.isoformat(timespec="minutes"), "passed": passed,
-            "next_cutoff": nxt.isoformat(timespec="minutes"),
-            "minutes_to_next": int((nxt - now).total_seconds() // 60)}
+            "order_day": today is not None,
+            "cutoff_today": today.isoformat(timespec="minutes") if today else None,
+            "passed": today is not None and now >= today,
+            "next_cutoff": nxt.isoformat(timespec="minutes") if nxt else None,
+            "minutes_to_next": int((nxt - now).total_seconds() // 60) if nxt else None,
+            "last_order": last,
+            "days_since_last_order": (now.date() - dt.date.fromisoformat(last)).days if last else None}
 
 
 def plan(lines: list, target: float, cap: float) -> dict:

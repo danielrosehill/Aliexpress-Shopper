@@ -1,6 +1,6 @@
 ---
 name: manage-open-order
-description: Build up an AliExpress cart over time and decide when to close it - reach the Choice free-shipping minimum, consolidate, stay under Israel's $75 VAT line, hold for parts still being looked for, or release now. Use on "should I order now or wait", "keep the cart open", "add it to the next order", "close out this order".
+description: Build up an AliExpress cart over time and decide when to close it - reach the Choice free-shipping minimum, consolidate, stay under Israel's $75 VAT line, hold for parts still being looked for, or release now. Use on "should I order now or wait", "keep the cart open", "add it to the next order", "close out this order", "where does the cart stand", "is it worth ordering yet".
 ---
 
 # Manage the open order
@@ -31,6 +31,10 @@ Only Choice lines ("Shipped by AliExpress") count towards the Choice minimum. Ev
 - `blocks_close`: true only when the user said to wait for it.
 - `staged`: priority of lines already in the cart; format in `close-daily-order`.
 - The live cart is the truth for what is in it. Don't copy it here.
+
+## Suggesting an order
+
+The cart is holding for dispatch, so the answer is a suggestion, not a checkout. Say what is in it, the goods total against $12 and $75, which lines you would send (by priority, about $30 to $50), and offer the choice: "This is a good order now. Send it, or wait for today's cutoff at <time>?" Before the cutoff, recommend waiting unless something is urgent or nearly sold out.
 
 ## Steps
 

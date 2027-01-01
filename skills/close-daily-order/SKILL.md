@@ -14,8 +14,10 @@ Tier 2 on the write ladder (`reference/browser.md`): this skill ticks and untick
 `$CLAUDE_PLUGIN_ROOT/scripts/order_window.py status` gives `passed`, `next_cutoff` and `minutes_to_next`. Never work it out by hand. The times are the user's, in `<overlay>/aliexpress-israel-skills/config.json` (path rule in `record-order`):
 
 ```json
-"order_cutoff": {"timezone": "Asia/Jerusalem", "default": "21:00", "days": {"fri": "16:00"}, "target_usd": 50, "cap_usd": 70}
+"order_cutoff": {"timezone": "Asia/Jerusalem", "default": "21:00", "days": {"fri": "16:00", "sat": null}, "target_usd": 50, "cap_usd": 70}
 ```
+
+A day set to `null` has no cutoff (a rest day). `order_day` is then false: stage as usual and name `next_cutoff`.
 
 | When an item is decided on | Do |
 |---|---|
@@ -48,5 +50,6 @@ The live cart is the truth for what is in it, prices and quantities. `open-order
 ## Notes
 
 - A cart holds neither stock nor price. Call out a waiting line that is nearly sold out or whose sale ends before the next cutoff.
-- Orders placed close together can be added up by customs. Leaving lines for another day helps, but don't promise anything.
+- **Spacing.** Orders placed close together can be added up by customs. The default is no spacing. When the user asks to space orders out, use `days_since_last_order` from `order_window.py status`, and don't promise that it works.
+- A good order is about $30 to $50 of goods: enough to be worth a parcel, and well under the VAT line.
 - Nothing runs by itself at the cutoff. The user starts this, or schedules it.
