@@ -56,7 +56,7 @@ Always do B, even when A worked: the seller's staff read the chat, and it is whe
 
 - On the order's detail page, open `View your customized info` and check that the picture is the right one (route A only).
 - Record in the user's order log: order number, which file went out, date, route, and anything still open ("confirmation asked, not received").
-- A seller's automatic reply is not a confirmation. Tell the user it is still open.
+- A seller's automatic reply is not a confirmation. Tell the user it is still open, and run `check-seller-messages` the next day.
 
 ## Never
 
